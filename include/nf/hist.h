@@ -4217,7 +4217,7 @@ namespace nf_hist
                 {
                     if constexpr ( !is_iterable && has_value_changed_op<route, Value_type> )
                     {
-                        if constexpr ( std::is_array_v<typename Member::type> )
+                        if constexpr ( std::is_array_v<typename Member::type> && requires { ref[0]; } )
                         {
                             typename Member::type prev_value {};
                             auto ref_array = as_1d<typename Member::type>(ref);
@@ -5932,7 +5932,7 @@ namespace nf_hist
                     }
                     else if constexpr ( !is_iterable && has_value_changed_op<route, Value_type> ) // Non-iterables
                     {
-                        if constexpr ( std::is_array_v<typename Member::type> )
+                        if constexpr ( std::is_array_v<typename Member::type> && requires { ref[0]; } )
                         {
                             typename Member::type prev_value {};
                             auto ref_array = as_1d<typename Member::type>(ref);
